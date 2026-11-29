@@ -14,7 +14,7 @@ export const routes: Routes = [
         path: 'pages',
         // 原本載入 DashboardModule，新版改為直接載入子路由設定檔（如 pages.routes.ts）
         loadChildren: () =>
-            import('@pages/pages.routes').then((m) => m.PAGES_ROUTES),
+            import('@pages/dashboard.routes').then((m) => m.routes),
     },
     // 建議補上萬用路由，避免輸入無效網址時畫面空白
     { path: '**', redirectTo: 'login' },

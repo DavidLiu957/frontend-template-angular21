@@ -1,13 +1,14 @@
 import { Component, OnInit } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+// import { RouterOutlet } from '@angular/router';
 import { LoadingService } from '@common/services/loading.service';
 import { NbLayoutModule, NbSidebarModule, NbMenuModule, NbSpinnerModule } from '@nebular/theme';
 import { HeaderComponent } from '@theme/header/header.component';
 
 @Component({
   selector: 'ngx-column-layout',
+  standalone: true,
   imports: [
-    RouterOutlet,
+    // RouterOutlet,
     NbLayoutModule,
     NbSidebarModule,
     NbMenuModule,

@@ -17,6 +17,7 @@ import { LayoutService } from '@theme/layout/layout.service';
 
 @Component({
   selector: 'ngx-layout-header',
+  standalone: true,
   imports: [
     NbActionsModule,
     NbUserModule,

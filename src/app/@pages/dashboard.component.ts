@@ -1,0 +1,111 @@
+import { Component, DestroyRef, inject, OnInit, ViewChild } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Event, NavigationStart, Router, RouterOutlet } from '@angular/router';
+import { NbMenuComponent, NbMenuItem, NbMenuModule } from '@nebular/theme';
+import { finalize } from 'rxjs/operators';
+import { DashboardService } from './dashboard.service';
+import { LoadingService } from '@common/services/loading.service';
+// import { SetDeleteCookiesService } from '@common/services/set-delete-cookies.service';
+import { LayoutComponent } from '@theme/layout/layout.component';
+
+@Component({
+    selector: 'app-dashboard',
+    standalone: true,
+    imports: [
+        RouterOutlet,
+        NbMenuModule,
+        LayoutComponent,
+    ],
+    templateUrl: './dashboard.component.html',
+    styleUrls: ['./dashboard.component.scss'],
+})
+export class DashboardComponent implements OnInit {
+    private readonly destroyRef = inject(DestroyRef);
+
+    public basicMenu: NbMenuItem[] = [];
+
+    @ViewChild('menuEl', { static: true }) menuEl!: NbMenuComponent;
+
+    constructor(
+        private router: Router,
+        private loadingService: LoadingService,
+        private dashboardService: DashboardService,
+        // private setDeleteCookiesService: SetDeleteCookiesService,
+    ) {
+        /**
+         * 處理 menu 導向的粗線條
+         */
+        this.router.events
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe((event: Event) => {
+                if (event instanceof NavigationStart) {
+                    if (this.menuEl && this.menuEl.items) {
+                        for (let i = 0; i < this.menuEl.items.length; i++) {
+                            const menuItem = this.menuEl.items[i];
+                            if (menuItem.children && menuItem.children.length > 0) {
+                                for (let index = 0; index < menuItem.children.length; index++) {
+                                    const subMenuLink = menuItem.children[index].link;
+                                    if (subMenuLink && event.url.includes(subMenuLink)) {
+                                        menuItem.expanded = true;
+                                        menuItem.children[index].selected = true;
+                                    } else {
+                                        menuItem.children[index].selected = false;
+                                    }
+                                }
+                            } else {
+                                const menuLink = menuItem.link;
+                                if (menuLink && event.url.startsWith(menuLink)) {
+                                    menuItem.selected = true;
+                                } else {
+                                    menuItem.selected = false;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+    }
+
+    public async ngOnInit(): Promise<void> {
+        // if (this.isEmptyData(this.setDeleteCookiesService.getCookiesMenu())) {
+        //     this.initMenu();
+        // } else {
+        //     await this.setMenu(this.setDeleteCookiesService.getCookiesMenu());
+        // }
+    }
+
+    public initMenu(): void {
+        this.loadingService.open();
+        // this.dashboardService
+        //     .getBasicMenuForUser(this.setDeleteCookiesService.getUsername())
+        //     .pipe(finalize(() => this.loadingService.close()))
+        //     .subscribe({
+        //         next: async (res: any) => {
+        //             if (res && res.status) {
+        //                 await this.setMenu(res.response.menu);
+        //                 this.setDeleteCookiesService.setCookiesMenu(this.basicMenu);
+        //                 this.router.navigate([this.basicMenu[0].link]);
+        //             } else {
+        //                 this.router.navigate(['pages/no-auth']);
+        //             }
+        //         },
+        //         error: (err: unknown) => console.log('%c ^s', 'color:red', '', err),
+        //     });
+    }
+
+    public setMenu(menu: any): Promise<void> {
+        return new Promise<void>((resolve) => {
+            if (this.isEmptyData(menu)) {
+                this.basicMenu = [];
+                resolve();
+            } else {
+                this.basicMenu = menu;
+                resolve();
+            }
+        });
+    }
+
+    public isEmptyData(data: any): boolean {
+        return data === undefined || data == null || data.length === 0;
+    }
+}

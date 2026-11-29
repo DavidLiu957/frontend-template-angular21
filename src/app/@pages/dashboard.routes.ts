@@ -1,10 +1,10 @@
 import { Routes } from '@angular/router';
-// import { PagesComponent } from './pages.component'; // 內含 <ngx-layout> 與 <router-outlet> 的外框元件
+import { DashboardComponent } from './dashboard.component'; // 內含 <ngx-layout> 與 <router-outlet> 的外框元件
 
-export const PAGES_ROUTES: Routes = [
+export const routes: Routes = [
   {
     path: '',
-    // component: PagesComponent,
+    component: DashboardComponent,
     children: [
     //   {
     //     path: 'dashboard',
