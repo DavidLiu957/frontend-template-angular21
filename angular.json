@@ -30,7 +30,12 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.scss"]
+            "styles": [
+              "node_modules/bootstrap/dist/css/bootstrap.css",
+              "node_modules/eva-icons/style/eva-icons.css",
+              "src/app/@theme/styles/styles.scss",
+              "src/styles.scss"
+            ]
           },
           "configurations": {
             "production": {

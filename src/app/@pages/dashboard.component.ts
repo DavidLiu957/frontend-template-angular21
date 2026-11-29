@@ -22,7 +22,41 @@ import { LayoutComponent } from '@theme/layout/layout.component';
 export class DashboardComponent implements OnInit {
     private readonly destroyRef = inject(DestroyRef);
 
-    public basicMenu: NbMenuItem[] = [];
+    // public basicMenu: NbMenuItem[] = [];
+
+    public basicMenu: NbMenuItem[] = [
+        {
+            title: '首頁儀表板',
+            icon: 'home-outline',
+            link: '/pages/dashboard',
+            home: true, // 設為預設首頁
+        },
+        {
+            title: '功能選單',
+            group: true, // 設為群組標題（不可點擊）
+        },
+        {
+            title: '系統管理',
+            icon: 'settings-2-outline',
+            expanded: false, // 預設是否展開子選單
+            children: [
+                {
+                    title: '使用者列表',
+                    link: '/pages/users',
+                },
+                {
+                    title: '權限設定',
+                    link: '/pages/roles',
+                },
+            ],
+        },
+        {
+            title: '外部連結',
+            icon: 'external-link-outline',
+            url: 'https://github.io',
+            target: '_blank',
+        },
+    ];
 
     @ViewChild('menuEl', { static: true }) menuEl!: NbMenuComponent;
 
@@ -91,6 +125,7 @@ export class DashboardComponent implements OnInit {
         //         },
         //         error: (err: unknown) => console.log('%c ^s', 'color:red', '', err),
         //     });
+        this.loadingService.close();
     }
 
     public setMenu(menu: any): Promise<void> {

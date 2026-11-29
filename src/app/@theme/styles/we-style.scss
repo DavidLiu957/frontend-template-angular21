@@ -3387,19 +3387,19 @@ table {
             }
 
             &.edit::before {
-                background: url(~assets/images/ic_edit.svg);
+                background: url(/assets/images/ic_edit.svg);
             }
 
             &.delete::before {
-                background: url(~assets/images/ic_delete.svg);
+                background: url(/assets/images/ic_delete.svg);
             }
 
             &.save::before {
-                background: url(~assets/images/ic_save.svg);
+                background: url(/assets/images/ic_save.svg);
             }
 
             &.cancel::before {
-                background: url(~assets/images/ic_cancel.svg);
+                background: url(/assets/images/ic_cancel.svg);
             }
         }
 
