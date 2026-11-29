@@ -1,7 +1,10 @@
 // @nebular theming framework
-@import "~@nebular/theme/styles/theming";
+@import "@nebular/theme/styles/theming";
 // @nebular out of the box themes
-@import "~@nebular/theme/styles/themes/default";
+@import "@nebular/theme/styles/themes/default";
+// @import "@nebular/theme/styles/themes/dark";
+// @import "@nebular/theme/styles/themes/cosmic";
+// @import "@nebular/theme/styles/themes/corporate";
 
 $nb-themes: nb-register-theme(
     (
@@ -134,3 +137,22 @@ $title-color: #0B3255;
 $label-color: #393C3E;
 $option-color: #82878B;
 $scrollbar: #BBC1C5;
+
+// 全域響應式斷點變數
+$bp-is: 575.98px;
+$bp-sm: 767.98px;
+$bp-md: 991.98px;
+$bp-lg: 1199.98px;
+
+// 兼容舊版 ngx-admin 寫法的全域 Mixin
+@mixin media-breakpoint-down($name) {
+  @if $name == is or $name == xs {
+    @media (max-width: $bp-is) { @content; }
+  } @else if $name == sm {
+    @media (max-width: $bp-sm) { @content; }
+  } @else if $name == md {
+    @media (max-width: $bp-md) { @content; }
+  } @else if $name == lg {
+    @media (max-width: $bp-lg) { @content; }
+  }
+}
