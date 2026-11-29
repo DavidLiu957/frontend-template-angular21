@@ -14,7 +14,7 @@
         "./src/app/@component/*"
       ],
       "@pages/*": [
-        "./src/app/pages/*"
+        "./src/app/@pages/*"
       ],
       "@theme/*": [
         "./src/app/@theme/*"
