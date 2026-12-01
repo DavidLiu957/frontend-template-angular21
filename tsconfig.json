@@ -10,8 +10,8 @@
       "@common/*": [
         "./src/app/@common/*"
       ],
-      "@component/*": [
-        "./src/app/@component/*"
+      "@components/*": [
+        "./src/app/@components/*"
       ],
       "@pages/*": [
         "./src/app/@pages/*"

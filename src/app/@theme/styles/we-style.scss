@@ -234,10 +234,12 @@ body {
         .layout {
             nb-layout-column {
                 position: relative;
-                // overflow-y: scroll;
+                overflow-y: scroll;
                 height: calc(100vh - 4.75rem);
                 padding: 0 !important;
-                overflow: hidden;
+                // overflow: hidden;
+                // overflow-y: auto;
+                // overflow-x: hidden;
 
                 &::-webkit-scrollbar {
                     width: 6px;
@@ -2674,7 +2676,8 @@ ul {
         }
     }
 
-    ngx-awesome-uploader {
+    ngx-awesome-uploader,
+    app-file-uploader {
         max-width: unset !important;
 
         .file-drop-wrapper {
@@ -2735,6 +2738,7 @@ ul {
     &.upload {
 
         ngx-awesome-uploader .file-drop-wrapper,
+        app-file-uploader .file-drop-wrapper,
         >div {
             display: none;
         }

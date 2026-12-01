@@ -1,0 +1,50 @@
+<input #fileInput type="file" hidden (change)="onFileSelected($event)" />
+
+<div class="file-drop-wrapper" (click)="fileInput.click()" (dragover)="onDragOver($event)" (drop)="onDrop($event)"
+    style="cursor: pointer;">
+    <file-drop style="display: block;">
+        <div class="custom-drag">
+            <div class="content" style="height: 145px;"></div>
+        </div>
+    </file-drop>
+</div>
+
+@if (currentFile()) {
+<div class="files-preview-wrapper">
+    <file-preview-container style="display: block;">
+        <file-preview-item style="display: block;">
+            <div class="file-preview-wrapper"
+                style="position: relative; display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem;">
+                <a></a>
+                <span style="position: relative; z-index: 2;">
+                    {{ currentFile()?.fileName }}
+                    <!-- @if (progress() > 0 && progress() < 100) { <small> ({{ progress }}%)</small>
+                        } -->
+                </span>
+                <!-- <button type="button" nbButton ghost size="tiny" status="danger" style="position: relative; z-index: 2;"
+                    (click)="onRemove(fileInput)">
+                    <nb-icon icon="close-outline"></nb-icon>
+                </button> -->
+
+                <!-- 讀取 % 進度條區塊 -->
+                <div
+                    style="position: relative; z-index: 2; display: flex; align-items: center; gap: 0.5rem; flex: 1; max-width: 220px; margin-left: auto;">
+                    <div style="flex: 1; height: 6px; background: #dce1e7; border-radius: 3px; overflow: hidden;">
+                        <div [style.width.%]="progress()"
+                            style="height: 100%; background: #3366ff; transition: width 0.2s;"></div>
+                    </div>
+                    <small style="min-width: 36px; text-align: right; font-weight: bold;">{{ progress() }}%</small>
+                </div>
+
+                <!-- 補上 class="iconBtn" 套用 we-style.scss 的 25x25 圖示按鈕樣式 -->
+                <button type="button" nbButton status="danger" size="tiny" class="iconBtn"
+                    style="position: relative; z-index: 2;" (click)="onRemove(fileInput)">
+                    <nb-icon icon="close-outline"></nb-icon>
+                </button>
+
+
+            </div>
+        </file-preview-item>
+    </file-preview-container>
+</div>
+}

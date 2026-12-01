@@ -32,6 +32,21 @@ export class DashboardComponent implements OnInit {
             home: true, // 設為預設首頁
         },
         {
+            title: 'DEMO樣式',
+            icon: 'settings-2-outline',
+            expanded: false, // 預設是否展開子選單
+            children: [
+                {
+                    title: 'DEMO1',
+                    link: '/pages/element',
+                },
+                {
+                    title: 'DEMO2(尚未實作)',
+                    link: '/pages/element2',
+                },
+            ],
+        },
+        {
             title: '功能選單',
             group: true, // 設為群組標題（不可點擊）
         },
