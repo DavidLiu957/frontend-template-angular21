@@ -3,7 +3,7 @@ import { Component, Input } from "@angular/core"
 import { NbButtonModule, NbCardModule, NbDialogRef, NbIconModule } from "@nebular/theme";
 
 @Component({
-  selector: 'dialog-ConfirmDialog',standalone: true,
+  selector: 'dialog-ConfirmDialog', standalone: true,
   imports: [
     CommonModule,
     NbCardModule,
@@ -22,6 +22,14 @@ export class ConfirmDialogComponent {
   constructor(private dialogRef: NbDialogRef<ConfirmDialogComponent>) { }
 
   closeDialog() {
-    this.dialogRef.close();
+    this.dialogRef.close(false);
+  }
+
+  confirm() {
+    this.dialogRef.close(true);
+  }
+
+  cancel() {
+    this.dialogRef.close(false);
   }
 }
