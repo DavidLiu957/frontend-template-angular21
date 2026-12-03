@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, DestroyRef, inject, OnInit, ViewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Event, NavigationStart, Router, RouterOutlet } from '@angular/router';
 import { NbMenuComponent, NbMenuItem, NbMenuModule } from '@nebular/theme';
@@ -19,8 +19,9 @@ import { LayoutComponent } from '@theme/layout/layout.component';
     templateUrl: './dashboard.component.html',
     styleUrls: ['./dashboard.component.scss'],
 })
-export class DashboardComponent implements OnInit {
+export class DashboardComponent implements OnInit, AfterViewInit {
     private readonly destroyRef = inject(DestroyRef);
+    private cdr = inject(ChangeDetectorRef);
 
     // public basicMenu: NbMenuItem[] = [];
 
@@ -41,7 +42,7 @@ export class DashboardComponent implements OnInit {
                     link: '/pages/element',
                 },
                 {
-                    title: 'DEMO2(尚未實作)',
+                    title: 'DEMO2',
                     link: '/pages/element2',
                 },
             ],
@@ -121,6 +122,11 @@ export class DashboardComponent implements OnInit {
         // } else {
         //     await this.setMenu(this.setDeleteCookiesService.getCookiesMenu());
         // }
+    }
+
+    ngAfterViewInit(): void {
+        // 讓 Nebular Menu 的 active 狀態在初始化週期內完成同步，消除 NG0100
+        this.cdr.detectChanges();
     }
 
     public initMenu(): void {

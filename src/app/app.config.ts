@@ -10,6 +10,8 @@ import {
   NbMenuModule,
   NbDialogModule,
   NbToastrModule,
+  NbDatepickerModule,
+  NbTimepickerModule,
 } from '@nebular/theme';
 import { NbEvaIconsModule } from '@nebular/eva-icons';
 
@@ -17,10 +19,12 @@ import { DEFAULT_THEME } from './@theme/styles/theme.default';
 import { COSMIC_THEME } from './@theme/styles/theme.cosmic';
 import { CORPORATE_THEME } from './@theme/styles/theme.corporate';
 import { DARK_THEME } from './@theme/styles/theme.dark';
+import { NbDateFnsDateModule } from '@nebular/date-fns';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideBrowserGlobalErrorListeners(), provideRouter(routes),
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(routes),
     provideRouter(routes, withHashLocation()),
     provideHttpClient(),
     provideAnimationsAsync(),
@@ -33,7 +37,10 @@ export const appConfig: ApplicationConfig = {
       NbMenuModule.forRoot(),
       NbDialogModule.forRoot(),
       NbToastrModule.forRoot(),
-      NbEvaIconsModule
+      NbDatepickerModule.forRoot(),
+      NbTimepickerModule.forRoot(),
+      NbDateFnsDateModule.forRoot({ format: 'yyyy/MM/dd' }),
+      NbEvaIconsModule,
     ),
   ],
 };

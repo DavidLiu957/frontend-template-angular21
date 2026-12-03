@@ -18,16 +18,15 @@ export const DASHBOARD_ROUTES: Routes = [
           ),
         // canActivate: [LoginGuard],
       },
-      // {
-        // path: 'element2',
-        // loadComponent: () =>
-        //   import('@pages/element2/element2.component').then(
-        //     (m) => m.Element2Component
-        //   ),
+      {
+        path: 'element2',
+        loadComponent: () =>
+          import('@pages/element2/element2.component').then(
+            (m) => m.Element2Component
+          ),
         // canActivate: [LoginGuard],
-      // },
-      // 注意：如果 dashboard 還沒開啟，預設導向要先改指到 'element'，否則會報找不到路由
-      { path: '', redirectTo: 'pages', pathMatch: 'full' },
+      },
+      { path: '', redirectTo: 'element', pathMatch: 'full' },
     ],
   },
 ];

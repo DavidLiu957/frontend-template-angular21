@@ -19,11 +19,11 @@ export const routes: Routes = [
     },
     // 建議補上萬用路由，避免輸入無效網址時畫面空白
     { path: '**', redirectTo: 'login' },
-    {
-        path: '',
-        component: LayoutComponent,
-        children: [
-            // 你的子頁面路由放這裡
-        ],
-    },
+    // {
+    //     path: '',
+    //     component: LayoutComponent,
+    //     children: [
+    //         // 你的子頁面路由放這裡
+    //     ],
+    // },
 ];
