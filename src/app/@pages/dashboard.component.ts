@@ -23,9 +23,15 @@ export class DashboardComponent implements OnInit, AfterViewInit {
     private readonly destroyRef = inject(DestroyRef);
     private cdr = inject(ChangeDetectorRef);
 
-    // public basicMenu: NbMenuItem[] = [];
+    private initMenuItems(items: NbMenuItem[]): NbMenuItem[] {
+        return items.map((item) => ({
+            ...item,
+            selected: item.selected ?? false,
+            children: item.children ? this.initMenuItems(item.children) : undefined,
+        }));
+    }
 
-    public basicMenu: NbMenuItem[] = [
+    public basicMenu: NbMenuItem[] = this.initMenuItems([
         {
             title: '首頁儀表板',
             icon: 'home-outline',
@@ -45,6 +51,10 @@ export class DashboardComponent implements OnInit, AfterViewInit {
                     title: 'DEMO2',
                     link: '/pages/element2',
                 },
+                {
+                    title: 'DEMO-TABLE',
+                    link: '/pages/element-table',
+                }
             ],
         },
         {
@@ -72,7 +82,7 @@ export class DashboardComponent implements OnInit, AfterViewInit {
             url: 'https://github.io',
             target: '_blank',
         },
-    ];
+    ]);
 
     @ViewChild('menuEl', { static: true }) menuEl!: NbMenuComponent;
 
@@ -153,11 +163,10 @@ export class DashboardComponent implements OnInit, AfterViewInit {
         return new Promise<void>((resolve) => {
             if (this.isEmptyData(menu)) {
                 this.basicMenu = [];
-                resolve();
             } else {
-                this.basicMenu = menu;
-                resolve();
+                this.basicMenu = this.initMenuItems(menu);
             }
+            resolve();
         });
     }
 

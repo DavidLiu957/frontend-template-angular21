@@ -3332,24 +3332,111 @@ table {
 }
 
 // smart-table
-.nb-theme-default ng2-smart-table {
+.nb-theme-default ng2-smart-table,
+.nb-theme-default angular2-smart-table {
     table {
         th {
             padding: 0.875rem 1.25rem !important;
         }
 
-        // 篩選功能
-        .ng2-smart-filters th {
+        // 篩選功能 & 行內編輯輸入框
+        .ng2-smart-filters th,
+        .angular2-smart-filters th {
             padding: 6px 8px !important;
         }
 
+        table-cell-edit-mode {
+            display: block;
+            padding: 0 !important;
+        }
+
+        .angular2-smart-filters th,
+        table-cell-edit-mode {
+
+            input,
+            select,
+            textarea {
+                width: 100%;
+                min-width: 0;
+                box-sizing: border-box;
+                line-height: 1.5rem;
+                padding: 0.375rem 0.75rem;
+                font-size: 0.875rem;
+                color: var(--input-basic-text-color, #222b45);
+                background-color: var(--input-basic-background-color, #f7f9fc);
+                border: 1px solid var(--input-basic-border-color, #e4e9f2);
+                border-radius: var(--input-rectangle-border-radius, 0.25rem);
+                transition: border-color 0.15s ease-in-out, background-color 0.15s ease-in-out;
+
+                &::placeholder {
+                    color: var(--input-basic-placeholder-text-color, #8f9bb3);
+                }
+
+                &:hover {
+                    background-color: var(--input-basic-hover-background-color, #edf1f7);
+                    border-color: var(--input-basic-hover-border-color, #c5cee0);
+                }
+
+                &:focus {
+                    outline: none;
+                    background-color: var(--input-basic-focus-background-color, #ffffff);
+                    border-color: var(--input-basic-focus-border-color, #3366ff);
+                }
+            }
+        }
+
+        // 僅覆寫編輯模式輸入框的精簡高度，避免撐高整列
+        table-cell-edit-mode {
+
+            input,
+            select,
+            textarea {
+                line-height: 1.25rem;
+                padding: 0.1875rem 0.5rem;
+            }
+        }
+
         // 操作按鈕
-        .ng2-smart-actions {
+        .ng2-smart-actions,
+        .angular2-smart-actions {
             width: calc(3rem + 3rem + 1px);
 
             a.ng2-smart-action {
                 width: 3rem !important;
                 margin: 0;
+            }
+        }
+
+        // 操作欄位標題與儲存格
+        th.angular2-smart-actions {
+            width: 5.5rem;
+            text-align: center;
+        }
+
+        td.angular2-smart-actions {
+            width: 5.5rem;
+            padding: 0 0.5rem !important;
+            text-align: center;
+
+            angular2-st-tbody-custom,
+            angular2-st-tbody-edit-delete,
+            angular2-st-tbody-create-cancel {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.25rem;
+                width: 100%;
+                height: 100%;
+            }
+
+            a.angular2-smart-action {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 2rem !important;
+                height: 2rem;
+                margin: 0;
+                text-decoration: none;
             }
         }
 
@@ -3365,6 +3452,8 @@ table {
         }
 
         .actionIcon {
+            // 操作按鈕圖示（補上 position: relative 防止圖示重疊偏移）
+            position: relative;
             width: 2rem;
             height: 2rem;
             display: flex;
@@ -3440,14 +3529,16 @@ table {
             }
         }
 
-        .ng2-smart-action-multiple-select {
+        .ng2-smart-action-multiple-select,
+        .angular2-smart-action-multiple-select {
             text-align: center;
             padding: 0.875rem 1.25rem;
             width: 3rem;
         }
     }
 
-    ng2-smart-table-pager {
+    ng2-smart-table-pager,
+    angular2-smart-table-pager {
         display: flex;
 
         nav.ng2-smart-pagination-nav {

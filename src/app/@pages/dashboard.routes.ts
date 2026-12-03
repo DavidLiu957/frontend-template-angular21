@@ -26,6 +26,14 @@ export const DASHBOARD_ROUTES: Routes = [
           ),
         // canActivate: [LoginGuard],
       },
+      {
+        path: 'element-table',
+        loadComponent: () =>
+          import('@pages/element-table/table-element.component').then(
+            (m) => m.TableElementComponent
+          ),
+        // canActivate: [LoginGuard],
+      },
       { path: '', redirectTo: 'element', pathMatch: 'full' },
     ],
   },
